@@ -25,6 +25,7 @@ const Login = () => {
     } catch (err) {
       console.error("Login error:", err);
       const message =
+        err.response?.data?.error ||
         err.response?.data?.message ||
         "Invalid email or password. Please try again.";
       setError(message);
