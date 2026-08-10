@@ -9,6 +9,7 @@ import EventForm from "./pages/EventForm";
 import StaffDashboard from "./pages/StaffDashboard";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import Chatbot from "./components/Chatbot";
 
 function App() {
   return (
@@ -69,6 +70,7 @@ function App() {
             }
           />
         </Routes>
+        <Chatbot />
       </BrowserRouter>
     </AuthProvider>
   );

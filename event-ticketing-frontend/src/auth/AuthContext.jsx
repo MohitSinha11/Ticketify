@@ -52,11 +52,12 @@ export const AuthProvider = ({ children }) => {
 
     const userData = { userId, name, email, role: userRole || role };
 
-    setToken(jwtToken);
-    setUser(userData);
-
-    localStorage.setItem("ticket_app_token", jwtToken);
-    localStorage.setItem("ticket_app_user", JSON.stringify(userData));
+    if (jwtToken) {
+      setToken(jwtToken);
+      setUser(userData);
+      localStorage.setItem("ticket_app_token", jwtToken);
+      localStorage.setItem("ticket_app_user", JSON.stringify(userData));
+    }
 
     return userData;
   };

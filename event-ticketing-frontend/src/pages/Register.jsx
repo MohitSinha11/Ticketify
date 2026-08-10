@@ -19,18 +19,18 @@ const Register = () => {
     setLoading(true);
 
     try {
-      await register(name, email, password, role);
-      // Navigate based on role created
-      if (role === "ORGANIZER") {
-        navigate("/organizer");
-      } else if (role === "STAFF") {
-        navigate("/staff");
+      const userData = await register(name, email, password, role);
+      if (userData?.role === "ORGANIZER" || role === "ORGANIZER") {
+        navigate("/organizer", { replace: true });
+      } else if (userData?.role === "STAFF" || role === "STAFF") {
+        navigate("/staff", { replace: true });
       } else {
-        navigate("/");
+        navigate("/", { replace: true });
       }
     } catch (err) {
       console.error("Registration error:", err);
       const message =
+        err.response?.data?.error ||
         err.response?.data?.message ||
         "Failed to register account. Please check your inputs.";
       setError(message);
