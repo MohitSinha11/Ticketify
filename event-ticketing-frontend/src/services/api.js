@@ -5,7 +5,7 @@ const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL ||
   (import.meta.env.DEV
     ? "/api/v1"
-    : "https://ticketsbackend-f7hz.onrender.com/api/v1");
+    : "https://ticketsbackend-production-9d36.up.railway.app/api/v1");
 
 const api = axios.create({
   baseURL: API_BASE_URL,
